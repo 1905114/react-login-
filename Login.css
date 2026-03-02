@@ -1,0 +1,884 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background: white;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.welcome-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  background: white;
+  padding: 20px;
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 1000px;
+  background: transparent;
+  border-radius: 30px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+  padding: 0;
+}
+
+/* Split into two columns */
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: stretch;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+}
+
+/* Left Column - Soft Green */
+.left-column {
+  padding: 35px 30px;
+  background: #a8f7a8;
+}
+
+.green-bg {
+  background: #a8f7a8;
+}
+
+.welcome-title {
+  font-size: 32px;
+  font-weight: 650;
+  color: #0a1a2b;
+  margin-bottom: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  text-align: left;
+}
+
+.welcome-subtext {
+  font-size: 16px;
+  color: #4a5568;
+  margin-bottom: 36px;
+  line-height: 1.5;
+  font-weight: 400;
+  text-align: left;
+  max-width: 350px;
+}
+
+.features-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  background: white;
+  padding: 14px 16px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.feature-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+}
+
+.feature-icon svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.feature-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.feature-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: #1e2a3a;
+  margin-bottom: 2px;
+  letter-spacing: -0.2px;
+}
+
+.feature-desc {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.divider-line {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #6b7280, transparent);
+  margin: 16px 0 16px 0;
+  opacity: 0.3;
+}
+
+.trusted-text {
+  font-size: 13px;
+  color: #6b7280;
+  text-align: left;
+  font-weight: 400;
+  letter-spacing: -0.1px;
+  background: white;
+  padding: 10px 18px;
+  border-radius: 30px;
+  display: inline-block;
+  width: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+/* Right Column - White */
+.right-column {
+  padding: 35px 30px;
+  background: white;
+}
+
+.white-bg {
+  background: white;
+}
+
+.welcome-back-title {
+  font-size: 28px;
+  font-weight: 650;
+  color: #0a1a2b;
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.welcome-back-subtitle {
+  font-size: 15px;
+  color: #4a5568;
+  margin-bottom: 28px;
+  font-weight: 400;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #1e2a3a;
+}
+
+.input-group input {
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  font-size: 14px;
+  background: #f9fafc;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #0a1a2b;
+  background: white;
+}
+
+.input-group input::placeholder {
+  color: #a0aec0;
+}
+
+.input-group input.input-error {
+  border-color: #e53e3e;
+  background: #fff5f5;
+}
+
+.input-group input.input-success {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+
+.password-group {
+  position: relative;
+}
+
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrapper input {
+  padding-right: 45px;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+
+.eye-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.error-message {
+  font-size: 12px;
+  color: #e53e3e; /* Red color for warnings */
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.success-message {
+  font-size: 12px;
+  color: #10b981; /* Green color for success */
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+/* Password checklist styles */
+.password-checklist {
+  margin-top: 8px;
+  padding: 10px;
+  background: #f9fafc;
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+.req-met {
+  color: #10b981;
+  margin-bottom: 4px;
+}
+
+.req-not-met {
+  color: #e53e3e;
+  margin-bottom: 4px;
+}
+
+.radio-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.remember-label {
+  font-weight: 500;
+  font-size: 14px;
+  color: #1e2a3a;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #4a5568;
+  cursor: pointer;
+}
+
+.radio-label input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0a1a2b;
+  cursor: pointer;
+}
+
+.forgot-password-link {
+  text-align: right;
+  margin-top: -8px;
+}
+
+.forgot-password {
+  background: none;
+  border: none;
+  color: #0a1a2b;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+.login-button {
+  background: #0a1a2b;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 16px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+
+.login-button:hover {
+  background: #1e2a3a;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 28px 0 22px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.divider span {
+  padding: 0 12px;
+  font-weight: 500;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.social-btn {
+  flex: 1;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 40px;
+  padding: 12px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #1e2a3a;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.social-btn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e0;
+}
+
+.social-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.signup-link {
+  text-align: center;
+  font-size: 14px;
+  color: #4a5568;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #0a1a2b;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+  margin-left: 4px;
+}
+
+.link-btn:hover {
+  color: #1e2a3a;
+}
+
+/* Tablet responsive */
+@media (max-width: 800px) {
+  .left-column, .right-column {
+    padding: 30px 25px;
+  }
+  
+  .welcome-title {
+    font-size: 28px;
+  }
+  
+  .welcome-back-title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .split-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .left-column, .right-column {
+    padding: 30px 25px;
+  }
+  
+  .welcome-title {
+    text-align: center;
+  }
+  
+  .welcome-subtext {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+  }
+  
+  .trusted-text {
+    text-align: center;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .welcome-back-title {
+    text-align: center;
+  }
+  
+  .welcome-back-subtitle {
+    text-align: center;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .left-column, .right-column {
+    padding: 24px 20px;
+  }
+  
+  .welcome-title {
+    font-size: 26px;
+  }
+  
+  .welcome-subtext {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  
+  .feature {
+    padding: 12px 14px;
+  }
+  
+  .feature-title {
+    font-size: 13px;
+  }
+  
+  .feature-desc {
+    font-size: 10px;
+  }
+  
+  .trusted-text {
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+  
+  .welcome-back-title {
+    font-size: 24px;
+  }
+  
+  .welcome-back-subtitle {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  
+  .radio-group {
+    flex-wrap: wrap;
+  }
+  
+  .login-button {
+    padding: 14px;
+    font-size: 15px;
+  }
+  
+  .social-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .password-checklist {
+    font-size: 10px;
+  }/* Add to your existing CSS */
+
+.remember-me-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.remember-me-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #4a5568;
+}
+
+.remember-me-label input[type="checkbox"] {
+  width: 0px;
+  height: 16px;
+  accent-color: #0a1a2b;
+  cursor: pointer;
+}
+
+.forgot-password-link-btn {
+  background: none;
+  border: none;
+  color: #0a1a2b;
+  font-weight: 200;
+  font-size: 14px;
+  cursor: pointer;
+  padding : 0;
+  text-decoration: underline;
+}
+
+.forgot-password-link-btn:hover {
+  opacity: 0.8;
+}
+/* Add to your existing CSS */
+
+/* Forgot Password Styles */
+.forgot-password-container {
+  width: 100%;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.back-to-login-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s;
+}
+
+.back-to-login-btn:hover {
+  color: #0a1a2b;
+}
+
+.forgot-password-title {
+  font-size: 24px;
+  font-weight: 650;
+  color: #0a1a2b;
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.forgot-password-subtitle {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.reset-button {
+  background: #0a1a2b;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 14px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 20px;
+  transition: background 0.2s;
+}
+
+.reset-button:hover:not(:disabled) {
+  background: #1e2a3a;
+}
+
+.reset-button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.success-message-box {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #166534;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.forgot-password-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #4a5568;
+}
+
+/* Remember me container */
+.remember-me-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.remember-me-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #4a5568;
+}
+
+.remember-me-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0a1a2b;
+  cursor: pointer;
+}
+
+/* Add to your existing CSS */
+
+.warning-message {
+  font-size: 12px;
+  color: #f59e0b; /* Orange color for warnings */
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.error-message-box {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.success-message-box {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #166534;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.forgot-password-container {
+  width: 100%;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.back-to-login-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s;
+}
+
+.back-to-login-btn:hover {
+  color: #0a1a2b;
+}
+
+.forgot-password-title {
+  font-size: 24px;
+  font-weight: 650;
+  color: #0a1a2b;
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.forgot-password-subtitle {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.reset-button {
+  background: #0a1a2b;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 14px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 20px;
+  transition: background 0.2s;
+}
+
+.reset-button:hover:not(:disabled) {
+  background: #1e2a3a;
+}
+
+.reset-button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.forgot-password-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #4a5568;
+}
+
+.remember-me-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.remember-me-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #4a5568;
+}
+
+.remember-me-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0a1a2b;
+  cursor: pointer;
+}
+
+.forgot-password-link-btn {
+  background: none;
+  border: none;
+  color: #0a1a2b;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.forgot-password-link-btn:hover {
+  opacity: 0.8;
+}
+/* Add to your existing CSS */
+
+.terms-container {
+  margin-top: 8px;
+}
+
+.terms-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #4a5568;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.terms-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0a1a2b;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.terms-link {
+  color: #0a1a2b;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.terms-link:hover {
+  opacity: 0.8;
+}
+
+/* Add to your existing CSS */
+
+.terms-link-btn {
+  background: none;
+  border: none;
+  color: #0a1a2b;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+  display: inline;
+}
+
+.terms-link-btn:hover {
+  opacity: 0.8;
+}
+
+}
